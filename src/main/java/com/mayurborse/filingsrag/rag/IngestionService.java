@@ -7,18 +7,19 @@ import java.util.List;
 import com.mayurborse.filingsrag.config.RagProperties;
 import com.mayurborse.filingsrag.filing.FilingMetadata;
 import com.mayurborse.filingsrag.filing.ManifestEntry;
+import com.mayurborse.filingsrag.filing.MetadataKeys;
 import com.mayurborse.filingsrag.filing.SampleRepository;
+import com.mayurborse.filingsrag.filing.TenKSection;
 import com.mayurborse.filingsrag.filing.TenKSectionSplitter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 /**
  * Exercise 2: embed chunks and store them in the vector store.
- *
- * <p>Tests: IngestionServiceTest (and PgVectorIntegrationTest once exercise 3 is done).
- * Run them with {@code ./gradlew test -Pex=ex2}. See LAB.md.
  */
 @Service
 public class IngestionService {
@@ -57,17 +58,19 @@ public class IngestionService {
 
     /**
      * Split the filing into sections, chunk it, remove chunks left from an earlier ingest of the same
-     * source, then add the new chunks to the vector store in batches of {@code batchSize}.
-     *
-     * <p>The vector store calls the embedding model for you when you add documents.
+     * source, then add the new chunks to the vector store in batches of {@code rag.ingest.batch-size}.
      */
     public IngestResult ingest(String filingText, FilingMetadata metadata) {
-        // TODO Exercise 2
-        //  1. sections = splitter.split(filingText)
-        //  2. chunks = chunker.chunk(sections, metadata)
-        //  3. delete what is stored for metadata.source() (FilterExpressionBuilder, MetadataKeys.SOURCE)
-        //  4. vectorStore.add(...) in batches of batchSize; log progress with `log`
-        //  5. return new IngestResult(ticker, source, number of sections, number of chunks)
-        throw new UnsupportedOperationException("TODO Exercise 2: IngestionService.ingest");
+        List<TenKSection> sections = splitter.split(filingText);
+        List<Document> chunks = chunker.chunk(sections, metadata);
+
+        vectorStore.delete(new FilterExpressionBuilder().eq(MetadataKeys.SOURCE, metadata.source()).build());
+
+        for (int from = 0; from < chunks.size(); from += batchSize) {
+            int to = Math.min(from + batchSize, chunks.size());
+            vectorStore.add(chunks.subList(from, to));
+            log.info("{}: stored chunks {}-{} of {}", metadata.ticker(), from + 1, to, chunks.size());
+        }
+        return new IngestResult(metadata.ticker(), metadata.source(), sections.size(), chunks.size());
     }
 }

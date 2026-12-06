@@ -3,15 +3,15 @@ package com.mayurborse.filingsrag.rag;
 import java.util.List;
 
 import com.mayurborse.filingsrag.config.RagProperties;
+import com.mayurborse.filingsrag.filing.MetadataKeys;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 /**
  * Exercise 3: top-k similarity search, optionally filtered to one company.
- *
- * <p>Tests: RetrievalServiceTest and PgVectorIntegrationTest. Run them with
- * {@code ./gradlew test -Pex=ex3}. See LAB.md.
  */
 @Service
 public class RetrievalService {
@@ -25,14 +25,25 @@ public class RetrievalService {
     }
 
     /**
-     * @param question the user's question; throw IllegalArgumentException when it is null or blank
-     * @param company  ticker to filter on (any case, may have spaces around it), or null/blank for all
-     *                 companies. Chunks store the ticker in upper case under MetadataKeys.COMPANY.
-     * @param topK     how many chunks to return at most, or null for settings.topK()
-     * @return the best matching chunks, best first, each scoring at least settings.similarityThreshold()
+     * @param question the user's question; must not be blank
+     * @param company  ticker to filter on (any case), or null/blank for all companies
+     * @param topK     how many chunks to return at most, or null for {@code rag.retrieval.top-k}
+     * @return the best matching chunks, best first, each scoring at least
+     *         {@code rag.retrieval.similarity-threshold}
      */
     public List<Document> retrieve(String question, String company, Integer topK) {
-        // TODO Exercise 3: build a SearchRequest and call vectorStore.similaritySearch(...)
-        throw new UnsupportedOperationException("TODO Exercise 3: RetrievalService.retrieve");
+        if (question == null || question.isBlank()) {
+            throw new IllegalArgumentException("question must not be blank");
+        }
+        SearchRequest.Builder request = SearchRequest.builder()
+                .query(question)
+                .topK(topK != null ? topK : settings.topK())
+                .similarityThreshold(settings.similarityThreshold());
+        if (company != null && !company.isBlank()) {
+            request.filterExpression(new FilterExpressionBuilder()
+                    .eq(MetadataKeys.COMPANY, company.strip().toUpperCase())
+                    .build());
+        }
+        return vectorStore.similaritySearch(request.build());
     }
 }

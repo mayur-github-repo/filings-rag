@@ -3,9 +3,63 @@
     "id": "aapl-employees",
     "question": "How many full-time equivalent employees did Apple have at the end of fiscal 2026?",
     "company": "AAPL",
-    "expectedFacts": [
-      "167,000"
-    ],
+    "expectedFacts": ["167,000"],
+    "expectIdk": false
+  },
+  {
+    "id": "aapl-segments",
+    "question": "What are Apple's reportable segments?",
+    "company": "AAPL",
+    "expectedFacts": ["Americas", "Europe", "Greater China", "Japan", "Rest of Asia Pacific"],
+    "expectIdk": false
+  },
+  {
+    "id": "aapl-iphone-sales",
+    "question": "What were Apple's iPhone net sales in fiscal 2026?",
+    "company": "AAPL",
+    "expectedFacts": ["254,098"],
+    "expectIdk": false
+  },
+  {
+    "id": "msft-employees",
+    "question": "How many people did Microsoft employ full time as of June 30, 2026?",
+    "company": "MSFT",
+    "expectedFacts": ["223,000"],
+    "expectIdk": false
+  },
+  {
+    "id": "msft-segments",
+    "question": "Which three segments does Microsoft report?",
+    "company": "MSFT",
+    "expectedFacts": ["Productivity and Business Processes", "Intelligent Cloud", "More Personal Computing"],
+    "expectIdk": false
+  },
+  {
+    "id": "msft-ciso",
+    "question": "Who does Microsoft's Chief Information Security Officer report to?",
+    "company": "MSFT",
+    "expectedFacts": ["Cloud + AI"],
+    "expectIdk": false
+  },
+  {
+    "id": "nvda-segments",
+    "question": "What are NVIDIA's two operating segments?",
+    "company": "NVDA",
+    "expectedFacts": ["Compute & Networking", "Graphics"],
+    "expectIdk": false
+  },
+  {
+    "id": "nvda-revenue",
+    "question": "What was NVIDIA's total revenue for fiscal year 2026?",
+    "company": "NVDA",
+    "expectedFacts": ["215,938"],
+    "expectIdk": false
+  },
+  {
+    "id": "nvda-h20-charge",
+    "question": "How large was the charge NVIDIA took for H20 in the first quarter of fiscal 2026?",
+    "company": "NVDA",
+    "expectedFacts": ["4.5 billion"],
     "expectIdk": false
   },
   {

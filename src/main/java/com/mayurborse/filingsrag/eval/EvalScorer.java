@@ -1,6 +1,8 @@
 package com.mayurborse.filingsrag.eval;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 import com.mayurborse.filingsrag.rag.AskResponse;
 import org.springframework.ai.document.Document;
@@ -8,37 +10,47 @@ import org.springframework.stereotype.Component;
 
 /**
  * Exercise 5: score answers against the expected facts and add up the hit rates.
- *
- * <p>Tests: EvalScorerTest and QuestionSetTest. Run them with {@code ./gradlew test -Pex=ex5}.
- * See LAB.md.
  */
 @Component
 public class EvalScorer {
 
     /**
-     * True when the fact appears in the text. Compare loosely: ignore case and extra spaces, treat
-     * "167,000" and "167000" as equal, "&amp;" and "and" as equal, and curly and straight apostrophes
-     * as equal. A null text contains nothing.
+     * Lower case, straight quotes, "&amp;" as "and", no thousands separators inside numbers, single
+     * spaces. "Compute &amp; Networking" and "compute and networking" then compare equal, and so do
+     * "167,000" and "167000".
      */
+    public static String normalize(String text) {
+        if (text == null) {
+            return "";
+        }
+        return text.toLowerCase(Locale.ROOT)
+                .replace('\u2019', '\'')
+                .replace('\u2018', '\'')
+                .replace("&", " and ")
+                .replaceAll("(?<=\\d),(?=\\d{3})", "")
+                .replaceAll("\\s+", " ")
+                .strip();
+    }
+
     public boolean containsFact(String text, String fact) {
-        // TODO Exercise 5
-        throw new UnsupportedOperationException("TODO Exercise 5: EvalScorer.containsFact");
+        return normalize(text).contains(normalize(fact));
     }
 
-    /**
-     * Normal question: retrievalHit when the retrieved chunks together contain every expected fact,
-     * answerHit when the answer contains every expected fact.
-     * "I don't know" question (expectIdk): retrievalHit when nothing was retrieved, answerHit when the
-     * answer starts with "I don't know".
-     */
     public QuestionScore score(EvalQuestion question, List<Document> retrieved, AskResponse response) {
-        // TODO Exercise 5
-        throw new UnsupportedOperationException("TODO Exercise 5: EvalScorer.score");
+        String answer = response == null || response.answer() == null ? "" : response.answer();
+        if (question.expectIdk()) {
+            boolean said = normalize(answer).startsWith("i don't know");
+            return new QuestionScore(question, answer, retrieved.isEmpty(), said);
+        }
+        String context = retrieved.stream().map(Document::getText).collect(Collectors.joining("\n"));
+        boolean retrievalHit = question.expectedFacts().stream().allMatch(f -> containsFact(context, f));
+        boolean answerHit = question.expectedFacts().stream().allMatch(f -> containsFact(answer, f));
+        return new QuestionScore(question, answer, retrievalHit, answerHit);
     }
 
-    /** Count the hits into an EvalReport. */
     public EvalReport report(List<QuestionScore> scores) {
-        // TODO Exercise 5
-        throw new UnsupportedOperationException("TODO Exercise 5: EvalScorer.report");
+        int retrievalHits = (int) scores.stream().filter(QuestionScore::retrievalHit).count();
+        int answerHits = (int) scores.stream().filter(QuestionScore::answerHit).count();
+        return new EvalReport(List.copyOf(scores), retrievalHits, answerHits);
     }
 }
