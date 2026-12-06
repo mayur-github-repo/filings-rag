@@ -1,7 +1,7 @@
 # Default setup: everything local and free.
 #   PostgreSQL + pgvector from docker-compose.yml (host port 5433)
 #   Ollama on http://localhost:11434 with nomic-embed-text (embeddings) and llama3.2 (chat)
-# Other providers: run with SPRING_PROFILES_ACTIVE=openai or anthropic (see LAB.md).
+# Other providers: run with SPRING_PROFILES_ACTIVE=openai or anthropic (see GUIDE.md).
 
 spring:
   application:

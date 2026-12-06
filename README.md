@@ -15,7 +15,7 @@ GET  /filings                                                filings in samples/
 
 ## Run it
 
-Needs Java 21, Docker and Ollama. Full steps in [LAB.md](LAB.md).
+Needs Java 21, Docker and Ollama. Full steps in [GUIDE.md](GUIDE.md).
 
 ```bash
 docker compose up -d
@@ -53,12 +53,21 @@ rates.
 ## Model providers
 
 Ollama (`nomic-embed-text` and `llama3.2`) is the default. `SPRING_PROFILES_ACTIVE=openai` or
-`anthropic` switches the chat model (and, for OpenAI, the embeddings). See LAB.md.
+`anthropic` switches the chat model (and, for OpenAI, the embeddings). See GUIDE.md.
 
-## Lab
+## Results
 
-This repo is also a lab. On `main` five classes are TODOs with failing tests; LAB.md walks through
-them. The `solutions` branch has a reference implementation.
+The eval in `eval/questions.json` asks 10 questions with known answers (employee counts, segments,
+revenue, one question about a company that is not ingested). With `nomic-embed-text` and
+`llama3.2`:
+
+| Chunk size / overlap | Retrieval hit rate | Answer hit rate |
+|---|---|---|
+| 1200 / 200 (default) | 10/10 | 9/10 |
+| 600 / 100 | 8/10 | 8/10 |
+
+[GUIDE.md](GUIDE.md) explains RAG from the start and walks through each step of the pipeline: what
+it does, the design trade-offs and the tests that cover it.
 
 ## Data
 

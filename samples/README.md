@@ -7,4 +7,4 @@ export SEC_USER_AGENT="filings-rag-lab you@example.com"
 python3 scripts/download_samples.py
 ```
 
-See LAB.md, setup step 4.
+See GUIDE.md, setup step 4.

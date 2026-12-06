@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.mayurborse'
 version = '0.1.0-SNAPSHOT'
-description = 'Ask questions about SEC 10-K filings: a RAG lab with Spring AI and pgvector'
+description = 'Ask questions about SEC 10-K filings: a RAG service with Spring AI and pgvector'
 
 java {
     toolchain {
@@ -34,7 +34,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
 
-    // Model providers. Which one is active is a config switch (see application.yml and LAB.md).
+    // Model providers. Which one is active is a config switch (see application.yml and GUIDE.md).
     implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
     implementation 'org.springframework.ai:spring-ai-starter-model-openai'
     implementation 'org.springframework.ai:spring-ai-starter-model-anthropic'
@@ -54,7 +54,7 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform {
-        // Run one exercise at a time:  ./gradlew test -Pex=ex1
+        // Run one pipeline step at a time:  ./gradlew test -Pex=ex1
         if (project.hasProperty('ex')) {
             includeTags project.property('ex')
         }
@@ -72,7 +72,7 @@ tasks.named('test') {
     workingDir = projectDir
 }
 
-// Run the eval harness (exercise 5):  ./gradlew eval   (add -Preingest to re-ingest first)
+// Run the eval harness (step 5):  ./gradlew eval   (add -Preingest to re-ingest first)
 tasks.register('eval', org.springframework.boot.gradle.tasks.run.BootRun) {
     group = 'application'
     description = 'Runs eval/questions.json through retrieval and the chat model, writes eval/results/<time>.md'

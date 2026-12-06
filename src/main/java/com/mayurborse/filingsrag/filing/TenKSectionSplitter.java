@@ -18,8 +18,7 @@ import org.springframework.stereotype.Component;
  * "Item 7" line at the top of every page. This splitter prefers lines that carry a title after the
  * item number ("Item 7. Management's Discussion ...") and keeps the last such line for each item,
  * which is the real heading. If an item has no titled line, the last bare line is used.
- *
- * <p>Given code: you do not need to change it for the exercises.
+
  */
 @Component
 public class TenKSectionSplitter {

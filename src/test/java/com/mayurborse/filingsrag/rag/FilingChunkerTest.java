@@ -18,9 +18,9 @@ import static com.mayurborse.filingsrag.support.TestFilings.words;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Exercise 1. Run with: ./gradlew test -Pex=ex1 */
+/** Step 1. Run with: ./gradlew test -Pex=ex1 */
 @Tag("ex1")
-@DisplayName("Exercise 1: FilingChunker")
+@DisplayName("Step 1: FilingChunker")
 class FilingChunkerTest {
 
     private final FilingChunker chunker = new FilingChunker(300, 60);

@@ -15,7 +15,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -51,15 +50,6 @@ class RagControllerTest {
     void askWithoutQuestionIsABadRequest() throws Exception {
         mvc.perform(post("/ask").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\" \"}"))
                 .andExpect(status().isBadRequest());
-    }
-
-    @Test
-    void unfinishedExerciseGives501() throws Exception {
-        when(answers.ask(any(), any(), any())).thenThrow(new UnsupportedOperationException("TODO exercise 4"));
-
-        mvc.perform(post("/ask").contentType(MediaType.APPLICATION_JSON).content("{\"question\":\"q\"}"))
-                .andExpect(status().isNotImplemented())
-                .andExpect(jsonPath("$.detail").value("TODO exercise 4"));
     }
 
     @Test

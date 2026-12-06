@@ -11,9 +11,9 @@ import org.springframework.ai.document.Document;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
-/** Exercise 5, part 1. Run with: ./gradlew test -Pex=ex5 */
+/** Step 5, part 1. Run with: ./gradlew test -Pex=ex5 */
 @Tag("ex5")
-@DisplayName("Exercise 5: EvalScorer")
+@DisplayName("Step 5: EvalScorer")
 class EvalScorerTest {
 
     private final EvalScorer scorer = new EvalScorer();

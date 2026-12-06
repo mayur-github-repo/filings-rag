@@ -29,13 +29,13 @@ import static com.mayurborse.filingsrag.support.TestFilings.GLOBEX;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Exercises 2 and 3 against a real PostgreSQL + pgvector in a throwaway container (Testcontainers).
+ * Steps 2 and 3 against a real PostgreSQL + pgvector in a throwaway container (Testcontainers).
  * Embeddings come from the stub model, so Ollama is not needed. Skipped when Docker is not running.
- * Needs exercises 1, 2 and 3. Runs with ./gradlew test -Pex=ex3 (or the full ./gradlew test).
+ * Runs with ./gradlew test -Pex=ex3 (or the full ./gradlew test).
  */
 @Tag("ex3")
 @Testcontainers(disabledWithoutDocker = true)
-@DisplayName("Exercises 2+3 on real pgvector")
+@DisplayName("Steps 2+3 on real pgvector")
 class PgVectorIntegrationTest {
 
     private static final String TABLE = "test_chunks";

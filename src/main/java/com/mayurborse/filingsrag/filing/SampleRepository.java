@@ -12,7 +12,7 @@ import com.mayurborse.filingsrag.config.RagProperties;
 import org.springframework.stereotype.Component;
 
 /**
- * Reads the downloaded filings in the samples folder. Given code.
+ * Reads the downloaded filings in the samples folder.
  */
 @Component
 public class SampleRepository {
@@ -31,7 +31,7 @@ public class SampleRepository {
         Path manifest = samplesDir.resolve("manifest.json");
         if (!Files.exists(manifest)) {
             throw new IllegalStateException("No " + manifest.toAbsolutePath()
-                    + ". Run scripts/download_samples.py first (see LAB.md, setup step 4).");
+                    + ". Run scripts/download_samples.py first (see GUIDE.md, setup step 4).");
         }
         try {
             return objectMapper.readValue(manifest.toFile(), new TypeReference<List<ManifestEntry>>() { });

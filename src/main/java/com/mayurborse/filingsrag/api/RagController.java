@@ -50,14 +50,6 @@ public class RagController {
         return answers.ask(request.question(), request.company(), request.topK());
     }
 
-    /** The exercise stubs throw this until you implement them. */
-    @ExceptionHandler(UnsupportedOperationException.class)
-    public ProblemDetail notImplemented(UnsupportedOperationException e) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_IMPLEMENTED, e.getMessage());
-        problem.setTitle("Exercise not done yet");
-        return problem;
-    }
-
     @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})
     public ProblemDetail badRequest(RuntimeException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());

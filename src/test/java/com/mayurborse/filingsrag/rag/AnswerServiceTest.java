@@ -20,11 +20,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Exercise 4. Retrieval is mocked and the chat model is a fake that records the prompt, so this
- * exercise does not depend on 1 to 3. Run with: ./gradlew test -Pex=ex4
+ * Step 4. Retrieval is mocked and the chat model is a fake that records the prompt, so these
+ * tests do not depend on steps 1 to 3. Run with: ./gradlew test -Pex=ex4
  */
 @Tag("ex4")
-@DisplayName("Exercise 4: AnswerService")
+@DisplayName("Step 4: AnswerService")
 class AnswerServiceTest {
 
     private static final String QUESTION = "How many employees does Acme have?";
@@ -90,7 +90,6 @@ class AnswerServiceTest {
         answers.ask(QUESTION, null, null);
 
         String system = model.lastPrompt().getSystemMessage().getText();
-        assertThat(system).as("system prompt is still the TODO placeholder").doesNotContain("TODO");
         assertThat(system).as("tell the model what to say when the context has no answer")
                 .containsIgnoringCase("I don't know");
         assertThat(system).as("tell the model how to cite, for example [2]").contains("[");

@@ -3,7 +3,7 @@ package com.mayurborse.filingsrag.eval;
 import java.util.List;
 import java.util.Map;
 
-/** Totals for one eval run. Given code. */
+/** Totals for one eval run. */
 public record EvalReport(List<QuestionScore> scores, int retrievalHits, int answerHits) {
 
     public int total() {

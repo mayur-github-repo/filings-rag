@@ -20,11 +20,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Exercise 3. The store is filled with hand-made chunks, so this exercise does not depend on 1 or 2.
+ * Step 3. The store is filled with hand-made chunks, so these tests do not depend on steps 1 or 2.
  * Run with: ./gradlew test -Pex=ex3
  */
 @Tag("ex3")
-@DisplayName("Exercise 3: RetrievalService")
+@DisplayName("Step 3: RetrievalService")
 class RetrievalServiceTest {
 
     private final RecordingVectorStore store =

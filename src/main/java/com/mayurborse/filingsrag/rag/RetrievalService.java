@@ -11,7 +11,7 @@ import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 /**
- * Exercise 3: top-k similarity search, optionally filtered to one company.
+ * Step 3: top-k similarity search, optionally filtered to one company.
  */
 @Service
 public class RetrievalService {

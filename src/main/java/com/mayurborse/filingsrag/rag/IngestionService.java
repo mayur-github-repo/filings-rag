@@ -19,7 +19,7 @@ import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 
 /**
- * Exercise 2: embed chunks and store them in the vector store.
+ * Step 2: embed chunks and store them in the vector store.
  */
 @Service
 public class IngestionService {
@@ -42,7 +42,7 @@ public class IngestionService {
     }
 
     /**
-     * Given: ingest the filings listed in samples/manifest.json. An empty list means all of them.
+     * Ingest the filings listed in samples/manifest.json. An empty list means all of them.
      */
     public List<IngestResult> ingestSamples(Collection<String> tickers) {
         List<IngestResult> results = new ArrayList<>();

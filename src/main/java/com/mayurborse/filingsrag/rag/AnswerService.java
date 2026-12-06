@@ -18,7 +18,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 /**
- * Exercise 4: send the question and the retrieved chunks to the chat model and return the answer
+ * Step 4: send the question and the retrieved chunks to the chat model and return the answer
  * with citations.
  */
 @Service

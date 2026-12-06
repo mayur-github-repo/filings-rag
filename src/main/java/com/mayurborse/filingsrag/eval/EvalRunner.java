@@ -31,7 +31,7 @@ import org.springframework.stereotype.Component;
  * Runs every question in eval/questions.json through retrieval and the chat model, scores the
  * results with {@link EvalScorer}, prints the report and saves it under eval/results/.
  *
- * <p>Start it with the "eval" profile (see LAB.md, exercise 5). Given code.
+ * <p>Start it with the "eval" profile (see GUIDE.md, step 5).
  */
 @Component
 @Profile("eval")

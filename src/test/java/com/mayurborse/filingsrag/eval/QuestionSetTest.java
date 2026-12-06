@@ -22,9 +22,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-/** Exercise 5, part 2: the question set in eval/questions.json. */
+/** Step 5, part 2: the question set in eval/questions.json. */
 @Tag("ex5")
-@DisplayName("Exercise 5: eval/questions.json")
+@DisplayName("Step 5: eval/questions.json")
 class QuestionSetTest {
 
     private static final Path QUESTIONS = Path.of("eval", "questions.json");

@@ -12,8 +12,7 @@ import org.springframework.stereotype.Component;
 /**
  * Turns an EDGAR 10-K HTML document into plain text with one line per paragraph and one line per
  * table row. Hidden inline XBRL data (the ix:header block) is dropped.
- *
- * <p>Given code: you do not need to change it for the exercises.
+
  */
 @Component
 public class FilingTextExtractor {

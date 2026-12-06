@@ -83,7 +83,7 @@ public final class TestFilings {
                 """;
     }
 
-    /** A ready-made chunk, for tests that must not depend on the chunker exercise. */
+    /** A ready-made chunk, for tests that must not depend on the chunker. */
     public static Document chunk(FilingMetadata filing, String section, int index, String text) {
         return Document.builder()
                 .id(java.util.UUID.nameUUIDFromBytes((filing.source() + "#" + index).getBytes()).toString())

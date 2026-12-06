@@ -9,7 +9,7 @@ import org.springframework.ai.document.Document;
 import org.springframework.stereotype.Component;
 
 /**
- * Exercise 5: score answers against the expected facts and add up the hit rates.
+ * Step 5: score answers against the expected facts and add up the hit rates.
  */
 @Component
 public class EvalScorer {

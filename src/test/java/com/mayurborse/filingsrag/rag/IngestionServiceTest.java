@@ -23,12 +23,12 @@ import static com.mayurborse.filingsrag.support.TestFilings.storedChunks;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Exercise 2. Runs against SimpleVectorStore (in memory) with a stub embedding model, so it needs
+ * Step 2. Runs against SimpleVectorStore (in memory) with a stub embedding model, so it needs
  * neither Postgres nor Ollama. PgVectorIntegrationTest runs the same flow against real pgvector.
- * Needs exercise 1. Run with: ./gradlew test -Pex=ex2
+ * Uses the step 1 chunker. Run with: ./gradlew test -Pex=ex2
  */
 @Tag("ex2")
-@DisplayName("Exercise 2: IngestionService")
+@DisplayName("Step 2: IngestionService")
 class IngestionServiceTest {
 
     private final RecordingVectorStore store =

@@ -16,7 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
- * Exercise 1: split each 10-K section into overlapping chunks and tag every chunk with metadata.
+ * Step 1: split each 10-K section into overlapping chunks and tag every chunk with metadata.
  */
 @Component
 public class FilingChunker {
