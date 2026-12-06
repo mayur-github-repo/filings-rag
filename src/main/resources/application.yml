@@ -1,0 +1,74 @@
+# Default setup: everything local and free.
+#   PostgreSQL + pgvector from docker-compose.yml (host port 5433)
+#   Ollama on http://localhost:11434 with nomic-embed-text (embeddings) and llama3.2 (chat)
+# Other providers: run with SPRING_PROFILES_ACTIVE=openai or anthropic (see LAB.md).
+
+spring:
+  application:
+    name: filings-rag
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/filings}
+    username: ${DB_USER:rag}
+    password: ${DB_PASSWORD:rag}
+
+  ai:
+    # The provider switch. Every provider starter is on the classpath; these keys pick one.
+    model:
+      chat: ${CHAT_PROVIDER:ollama}
+      embedding: ${EMBEDDING_PROVIDER:ollama}
+      # The OpenAI starter also brings image, audio and moderation models. Switch them off.
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      init:
+        # Pull the models on first start if they are missing (a one-time download of about 2.3 GB).
+        pull-model-strategy: when_missing
+      chat:
+        options:
+          model: ${OLLAMA_CHAT_MODEL:llama3.2}
+          temperature: 0.0
+          num-ctx: 8192
+      embedding:
+        options:
+          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY:not-set}
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: ${VECTOR_TABLE:filing_chunks}
+        # Must match the embedding model: nomic-embed-text gives 768 numbers per text.
+        dimensions: ${EMBEDDING_DIMENSIONS:768}
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+
+rag:
+  samples-dir: samples
+  chunking:
+    size: 1200
+    overlap: 200
+  ingest:
+    batch-size: 32
+  retrieval:
+    top-k: 5
+    similarity-threshold: 0.45
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.mayurborse.filingsrag: INFO

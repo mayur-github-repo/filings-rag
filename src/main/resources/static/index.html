@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the 10-K filings</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
+  h1 { font-size: 1.4rem; }
+  form { display: flex; gap: .5rem; flex-wrap: wrap; }
+  input[type=text] { flex: 1 1 420px; padding: .5rem; font: inherit; }
+  select, button { padding: .5rem; font: inherit; }
+  #answer { white-space: pre-wrap; background: #f5f5f7; padding: 1rem; border-radius: 6px; margin-top: 1rem; }
+  .cite { border-left: 3px solid #0a66c2; padding: .25rem .75rem; margin: .75rem 0; }
+  .cite header { font-size: .85rem; color: #555; }
+  .cite p { margin: .25rem 0 0; font-size: .9rem; white-space: pre-wrap; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+<h1>Ask the 10-K filings</h1>
+<p>Run <code>POST /ingest</code> once (button below) before asking.</p>
+<form id="ask">
+  <input type="text" id="question" placeholder="How many employees did Apple have?" required>
+  <select id="company"><option value="">All companies</option></select>
+  <button type="submit">Ask</button>
+  <button type="button" id="ingest">Ingest samples</button>
+</form>
+<div id="answer" hidden></div>
+<div id="citations"></div>
+<script>
+const $ = id => document.getElementById(id);
+
+fetch('/filings').then(r => r.ok ? r.json() : []).then(filings => {
+  for (const f of filings) {
+    const o = document.createElement('option');
+    o.value = f.ticker;
+    o.textContent = `${f.ticker} (${f.company}, ${f.form} ${f.fiscalYear})`;
+    $('company').append(o);
+  }
+});
+
+async function call(path, body) {
+  const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || data.title || r.statusText);
+  return data;
+}
+
+function show(text, isError) {
+  $('answer').hidden = false;
+  $('answer').className = isError ? 'err' : '';
+  $('answer').textContent = text;
+}
+
+$('ingest').onclick = async () => {
+  show('Ingesting. This embeds every chunk and can take a minute...');
+  $('citations').replaceChildren();
+  try {
+    const data = await call('/ingest', {});
+    show(data.ingested.map(i => `${i.ticker}: ${i.sections} sections, ${i.chunks} chunks`).join('\n'));
+  } catch (e) { show(e.message, true); }
+};
+
+$('ask').onsubmit = async ev => {
+  ev.preventDefault();
+  show('Thinking...');
+  $('citations').replaceChildren();
+  try {
+    const data = await call('/ask', { question: $('question').value, company: $('company').value || null });
+    show(data.answer);
+    for (const c of data.citations) {
+      const div = document.createElement('div');
+      div.className = 'cite';
+      const head = document.createElement('header');
+      head.textContent = `[${c.n}] ${c.company}, ${c.section}, chunk ${c.chunkIndex}` + (c.score != null ? `, score ${c.score.toFixed(3)}` : '');
+      const p = document.createElement('p');
+      p.textContent = c.text;
+      div.append(head, p);
+      $('citations').append(div);
+    }
+  } catch (e) { show(e.message, true); }
+};
+</script>
+</body>
+</html>

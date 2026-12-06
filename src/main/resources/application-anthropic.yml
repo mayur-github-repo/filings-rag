@@ -1,0 +1,14 @@
+# SPRING_PROFILES_ACTIVE=anthropic  (needs ANTHROPIC_API_KEY)
+# Anthropic has no embedding model, so embeddings stay on Ollama (same table as the default setup).
+# Check the model name against the current Anthropic model list before you use it.
+spring:
+  ai:
+    model:
+      chat: anthropic
+      embedding: ollama
+    anthropic:
+      chat:
+        options:
+          model: ${ANTHROPIC_CHAT_MODEL:claude-haiku-5-5}
+          temperature: 0.0
+          max-tokens: 1024

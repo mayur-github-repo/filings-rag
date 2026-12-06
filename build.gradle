@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.16'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.mayurborse'
+version = '0.1.0-SNAPSHOT'
+description = 'Ask questions about SEC 10-K filings: a RAG lab with Spring AI and pgvector'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    // Spring AI 1.1.x is the newest line built for Spring Boot 3. Spring AI 2.x needs Spring Boot 4.
+    set('springAiVersion', '1.1.8')
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Model providers. Which one is active is a config switch (see application.yml and LAB.md).
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+    implementation 'org.springframework.ai:spring-ai-starter-model-anthropic'
+
+    // Vector store: PostgreSQL + pgvector
+    implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
+
+    // HTML to text for the 10-K documents
+    implementation 'org.jsoup:jsoup:1.24.1'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:postgresql'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform {
+        // Run one exercise at a time:  ./gradlew test -Pex=ex1
+        if (project.hasProperty('ex')) {
+            includeTags project.property('ex')
+        }
+        // Tests that call a real model (Ollama) only run when asked:  ./gradlew test -Plive
+        if (!project.hasProperty('live')) {
+            excludeTags 'live'
+        }
+    }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'short'
+        showStandardStreams = project.hasProperty('live')
+    }
+    // Tests read samples/ and eval/ relative to the project folder.
+    workingDir = projectDir
+}
+
+// Run the eval harness (exercise 5):  ./gradlew eval   (add -Preingest to re-ingest first)
+tasks.register('eval', org.springframework.boot.gradle.tasks.run.BootRun) {
+    group = 'application'
+    description = 'Runs eval/questions.json through retrieval and the chat model, writes eval/results/<time>.md'
+    mainClass = 'com.mayurborse.filingsrag.FilingsRagApplication'
+    classpath = sourceSets.main.runtimeClasspath
+    args = ['--spring.profiles.active=eval', '--spring.main.web-application-type=none',
+            "--rag.eval.reingest=${project.hasProperty('reingest')}".toString()]
+}

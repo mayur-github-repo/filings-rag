@@ -1,0 +1,16 @@
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# downloaded filings: get them with scripts/download_samples.py
+samples/*
+!samples/README.md
+
+# eval output
+eval/results/
+
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.env

@@ -1,0 +1,24 @@
+# PostgreSQL 17 with the pgvector extension.
+# Host port 5433, so it does not clash with a local PostgreSQL on 5432.
+#   docker compose up -d        start
+#   docker compose down         stop (data stays in the pgdata volume)
+#   docker compose down -v      stop and delete the data
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: filings
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d filings"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "aapl-employees",
+    "question": "How many full-time equivalent employees did Apple have at the end of fiscal 2026?",
+    "company": "AAPL",
+    "expectedFacts": [
+      "167,000"
+    ],
+    "expectIdk": false
+  },
+  {
+    "id": "tsla-deliveries",
+    "question": "How many vehicles did Tesla deliver in 2026?",
+    "company": "TSLA",
+    "expectedFacts": [],
+    "expectIdk": true
+  }
+]

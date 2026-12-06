@@ -1,0 +1,32 @@
+[
+  {
+    "ticker": "AAPL",
+    "company": "Apple Inc.",
+    "form": "10-K",
+    "fiscalYear": "2026",
+    "filingDate": "2026-11-03",
+    "accessionNumber": "0000320193-26-000026",
+    "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+    "file": "aapl-10k-2026.htm"
+  },
+  {
+    "ticker": "MSFT",
+    "company": "MICROSOFT CORP",
+    "form": "10-K",
+    "fiscalYear": "2026",
+    "filingDate": "2026-07-29",
+    "accessionNumber": "0001193125-26-323660",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "file": "msft-10k-2026.htm"
+  },
+  {
+    "ticker": "NVDA",
+    "company": "NVIDIA CORP",
+    "form": "10-K",
+    "fiscalYear": "2026",
+    "filingDate": "2026-02-25",
+    "accessionNumber": "0001045810-26-000021",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+    "file": "nvda-10k-2026.htm"
+  }
+]

@@ -1,0 +1,20 @@
+# SPRING_PROFILES_ACTIVE=openai  (needs OPENAI_API_KEY)
+# OpenAI embeddings have 1536 dimensions, so they go in their own table.
+# Check the model names against the current OpenAI model list before you use them.
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+    openai:
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.0
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        table-name: filing_chunks_openai
+        dimensions: 1536
